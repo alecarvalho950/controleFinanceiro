@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Finanças</title>
+</head>
+<body>
+    <h1>Controle de Finanças</h1>
+    <form action="#" method="post">
+        <label for="nomeGasto">Descrição</label>
+        <input type="text" name="nomeGasto" id="nomeGasto">
+        
+        <label for="valor">Valor</label>
+        <input type="number" name="valor" id="valor">
+
+        <h3>Escolha qual o tipo:</h3>
+        <input type="radio" name="opcao" value="gasto" id="gasto">
+        <label for="gasto">Gasto</label>
+
+        <input type="radio" name="opcao" value="receita" id="receita">
+        <label for="receita">Receita</label>
+
+        <h3>Escolha a lista:</h3>
+        <input type="radio" name="pessoa" value="mae" id="mae">
+        <label for="mae">Mãe</label>
+
+        <input type="radio" name="pessoa" value="pai" id="pai">
+        <label for="mae">Pai</label>
+
+        <input type="radio" name="pessoa" value="alejandro" id="alejandro">
+        <label for="alejandro">Alejandro</label>
+
+        <input type="submit" value="Adicionar" id="submit">
+    </form>
+    <script src="app.js"></script>
+</body>
+</html>
