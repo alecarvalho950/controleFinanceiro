@@ -3,36 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Controle de Finanças</title>
 </head>
-<body>
-    <h1>Controle de Finanças</h1>
-    <form action="#" method="post">
-        <label for="nomeGasto">Descrição</label>
-        <input type="text" name="nomeGasto" id="nomeGasto">
+<style type="text/tailwindcss">
+    @layer components {
+    .btn-aside-active {
+        @apply text-white bg-gray-900 rounded-xl px-3 py-1 text-lg text-start;
+    }
+
+    .btn-aside-default {
+        @apply text-gray-800 rounded-xl px-3 py-1 text-lg text-start hover:bg-gray-200;
+    }
+
+    .btn-active {
+        @apply text-white bg-black rounded-xl px-3 py-1 text-lg text-start;
+    }
+
+    .btn-default {
+        @apply text-gray-400 bg-white rounded-xl px-3 py-1 text-lg border border-gray-400 text-start;
+    }
+}
+</style>
+<body class="flex">
+    <aside class="flex flex-col w-[20%] border-r-2 border-b-2 px-2 py-5 border-gray-600">
+        <div class="flex flex-col self-start">
+            <h1 class="mb-6 font-bold text-2xl text-center">FinanceApp</h1>
+            <ul class="flex flex-col gap-2">
+                <li class="btn-aside-active"><a href="#">Visão Geral</a></li>
+                <li class="btn-aside-default"><a href="#">Lançamentos</a></li>
+                <li class="btn-aside-default"><a href="#">Cartões</a></li>
+            </ul>
+        </div>
+        <div class="flex flex-col gap-2 items-start mt-20">
+            <button class="btn-active"> + Novo</button>
+            <button class="btn-default"> Modo Escuro</button>
+        </div>
+    </aside>
+    <header class="flex w-full justify-between self-start px-4 py-4 border-b-2 border-gray-200">
+        <div class="flex gap-4 items-start">
+            <button class="btn-active">Meu perfil</button>
+        <button class="btn-default">+ Perfil</button>
+        </div>
         
-        <label for="valor">Valor</label>
-        <input type="number" name="valor" id="valor">
-
-        <h3>Escolha qual o tipo:</h3>
-        <input type="radio" name="opcao" value="gasto" id="gasto">
-        <label for="gasto">Gasto</label>
-
-        <input type="radio" name="opcao" value="receita" id="receita">
-        <label for="receita">Receita</label>
-
-        <h3>Escolha a lista:</h3>
-        <input type="radio" name="pessoa" value="mae" id="mae">
-        <label for="mae">Mãe</label>
-
-        <input type="radio" name="pessoa" value="pai" id="pai">
-        <label for="mae">Pai</label>
-
-        <input type="radio" name="pessoa" value="alejandro" id="alejandro">
-        <label for="alejandro">Alejandro</label>
-
-        <input type="submit" value="Adicionar" id="submit">
-    </form>
+        <div class="flex gap-4 items-start">
+            <button class="btn-active"> + Novo Lançamento</button>
+            <button class="btn-default"> Modo Escuro</button>
+        </div>
+    </header>
+    
     <script src="app.js"></script>
 </body>
 </html>
