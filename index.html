@@ -10,24 +10,34 @@
 <style type="text/tailwindcss">
     @layer components {
     .btn-aside-active {
-        @apply text-white bg-gray-900 rounded-xl px-3 py-1 text-lg text-start;
+        @apply text-white bg-gray-900 rounded-full px-3 py-1 text-lg text-start;
     }
 
     .btn-aside-default {
-        @apply text-gray-800 rounded-xl px-3 py-1 text-lg text-start hover:bg-gray-200;
+        @apply text-gray-800 rounded-full px-3 py-1 text-lg text-start hover:bg-gray-200;
     }
 
     .btn-active {
-        @apply text-white bg-black rounded-xl px-3 py-1 text-lg text-start;
+        @apply text-white bg-black rounded-full px-3 py-1 text-lg text-start;
     }
 
     .btn-default {
-        @apply text-gray-400 bg-white rounded-xl px-3 py-1 text-lg border border-gray-400 text-start;
+        @apply text-gray-400 bg-white rounded-full px-3 py-1 text-lg border border-gray-400 text-start;
+    }
+
+    .card-valores {
+        @apply bg-white rounded-xl px-5 py-5 border-2 border-gray-200;
+    }
+
+    .icone-card-valores {
+        @apply px-2 py-2 rounded-xl self-start;
     }
 }
 </style>
-<body class="flex">
-    <aside class="flex flex-col w-[20%] border-r-2 border-b-2 px-2 py-5 border-gray-600">
+<body class="flex bg-gray-100">
+    <!-- BARRA LATERAL (ASIDE) -->
+    <!-- Seção de navegação principal da aplicação -->
+    <aside class="fixed top-0 left-0 h-screen w-64 border-r-2 px-2 py-5 border-gray-200">
         <div class="flex flex-col self-start">
             <h1 class="mb-6 font-bold text-2xl text-center">FinanceApp</h1>
             <ul class="flex flex-col gap-2">
@@ -36,22 +46,79 @@
                 <li class="btn-aside-default"><a href="#">Cartões</a></li>
             </ul>
         </div>
+        
         <div class="flex flex-col gap-2 items-start mt-20">
-            <button class="btn-active"> + Novo</button>
-            <button class="btn-default"> Modo Escuro</button>
+            <button class="btn-active hover:opacity-60"> + Novo</button>
+            <button class="btn-default flex gap-2 items-center hover:bg-gray-200"><img src="./assets/icone-dark_mode.svg" alt="Ícone de modo escuro"> Modo Escuro</button>
         </div>
     </aside>
+    
+   <div class="flex flex-col w-full ml-64">
     <header class="flex w-full justify-between self-start px-4 py-4 border-b-2 border-gray-200">
         <div class="flex gap-4 items-start">
-            <button class="btn-active">Meu perfil</button>
-        <button class="btn-default">+ Perfil</button>
+            <button class="btn-active hover:opacity-60">Meu perfil</button>
+            <button class="btn-default hover:bg-gray-300">+ Perfil</button>
         </div>
-        
+
         <div class="flex gap-4 items-start">
-            <button class="btn-active"> + Novo Lançamento</button>
-            <button class="btn-default"> Modo Escuro</button>
+            <button class="btn-active hover:opacity-60"> + Novo Lançamento</button>
+            <button class="border border-gray-400 rounded-full px-2 py-2 hover:bg-gray-300"><img src="./assets/icone-dark_mode.svg" alt="Ícone de modo escuro"></button>
         </div>
     </header>
+    <section class="flex flex-col px-4 py-4">
+        <h2 class="font-bold text-xl">Visão Geral</h2>
+        <p class="data-atual text-gray-400">Data Atual: 2023-10-01</p>
+
+        <div class="flex mt-5 gap-5">
+            <div class="flex bg-white rounded-full px-3 py-2 border border-gray-200 self-start gap-4">
+                <button><</button>
+                <p class="mes-ano"></p>
+                <button>></button>
+            </div>
+            <button class="btn-active self-start">Todos</button>
+        </div>
+
+        <div class="flex mt-5 gap-5">
+            <!-- Card de saldo do mês -->
+            <div class="flex gap-10 card-valores">
+                <div class="flex flex-col gap-4">
+                    <p class="text-gray-400 text-sm">SALDO DO MÊS</p>
+                    <p class="saldo-mes text-3xl font-bold text-green-800">R$ 0,00</p>
+                </div>
+                <div class="icone-card-valores bg-lime-200"><img class="w-[24px]" src="./assets/icone-wallet.svg" alt="Ícone de carteira"></div>
+            </div>
+
+            <!-- Card de gastos -->
+            <div class="flex gap-10 card-valores">
+                <div class="flex flex-col gap-4">
+                    <p class="text-gray-400 text-sm">TOTAL DE GASTOS</p>
+                    <p class="saldo-mes text-3xl font-bold text-red-800">R$ 0,00</p>
+                </div>
+                <div class="icone-card-valores bg-red-200"><img class="w-[24px]" src="./assets/icone-trending_down.svg" alt="Ícone de seta para baixo"></div>
+            </div>
+
+            <!-- Card de receitas -->
+            <div class="flex gap-10 card-valores">
+                <div class="flex flex-col gap-4">
+                    <p class="text-gray-400 text-sm">TOTAL DE RECEITAS</p>
+                    <p class="saldo-mes text-3xl font-bold text-green-600">R$ 0,00</p>
+                </div>
+                <div class="icone-card-valores bg-lime-200"><img class="w-[24px]" src="./assets/icone-trending_up.svg" alt="Ícone de seta para cima"></div>
+            </div>
+
+            <!-- Card de principal gasto -->
+            <div class="flex gap-10 card-valores">
+                <div class="flex flex-col gap-4">
+                    <p class="text-gray-400 text-sm">PRINCIPAL GASTO</p>
+                    <p class="saldo-mes text-3xl font-bold text-blue-600">R$ 0,00</p>
+                </div>
+                <div class="icone-card-valores bg-blue-200"><img class="w-[24px]" src="./assets/icone-payments.svg" alt="Ícone de pagamento"></div>
+        </div>
+
+        
+    </section>
+   </div>
+    
     
     <script src="app.js"></script>
 </body>
